@@ -306,4 +306,36 @@ export const OutfitCardContainer = styled.div`
             }
         }
     }
+
+    @keyframes showDropdown {
+        0% {
+            visibility: visible;
+            opacity: 0;
+            transform: translateY(0%);
+        }
+
+        100% {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0%);
+        }
+    }
+
+    @keyframes hideDropdown {
+        0% {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(0%);
+        }
+        99% {
+            visibility: visible;
+            opacity: 0;
+            transform: translateY(0%);
+        }
+        100% {
+            visibility: hidden;
+            opacity: 0;
+            transform: translateY(-100%);
+        }
+    }
 `;

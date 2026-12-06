@@ -62,7 +62,21 @@ export default function OutfitCard({
                 notesCurr.removeEventListener('animationend', handleAnimationEnd);
             }
         }
-    }, [notesExpanded])
+    }, [notesExpanded]);
+
+    useEffect(() => {
+        function handleClick(e) {
+            if (!notesContainerRef.current.contains(e.target)) {
+                setNotesExpanded(false);
+            }
+        }
+
+        window.addEventListener('click', handleClick);
+
+        return () => {
+            window.removeEventListener('click', handleClick);
+        }
+    }, []);
 
     function toggleNotes() {
         setFirstExpand(false);
